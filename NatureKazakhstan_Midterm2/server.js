@@ -75,4 +75,6 @@ app.get("/api/requests", async (req, res) => {
   } catch (error) { console.error(error); res.status(500).json({ error: "Не удалось загрузить заявки" }); }
 });
 
-app.listen(PORT, () => console.log(`NatureKazakhstan: http://localhost:${PORT}`));
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`NatureKazakhstan: http://localhost:${PORT}`);
+});
