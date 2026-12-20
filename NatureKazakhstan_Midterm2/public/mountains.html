@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Горы и каньоны Казахстана: Тянь-Шань, Алтай, Чарынский каньон.">
+  <title>Горы и каньоны — NatureKazakhstan</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/theme-init.js"></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/cards.js" defer></script>
+</head>
+<body data-page="mountains">
+
+  <!-- Шапка общая для всех страниц, чтобы меню везде выглядело одинаково. -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Nature<span>Kazakhstan</span></a>
+
+      <nav class="nav-wrap" id="nav-menu">
+        <ul class="main-nav">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="mountains.html" class="active">Горы и каньоны</a></li>
+          <li><a href="lakes.html">Озёра и водопады</a></li>
+          <li><a href="index.html#contact">Заявка</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#favorites" class="fav-link" title="Избранное" aria-label="Избранные места"><span aria-hidden="true">♥</span> <span id="fav-count">0</span></a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Переключить тёмную или светлую тему" aria-pressed="false">🌙</button>
+        <button type="button" class="burger" id="burger" aria-label="Открыть или закрыть меню" aria-expanded="false" aria-controls="nav-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основной контент разбит на секции, чтобы информацию было легче читать. -->
+  <main>
+    <!-- Первый экран: название сайта и короткое вступление. -->
+    <section class="hero hero--small" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&amp;fit=crop&amp;w=1600&amp;q=80');">
+      <div class="hero-content">
+        <span class="hero-badge">Горы и каньоны</span>
+        <h1>Каменные великаны Казахстана</h1>
+        <p>От ледников Тянь-Шаня до красных скал Чарына — рельеф, который захватывает дух.</p>
+      </div>
+    </section>
+
+    <!-- В этой части рассказываем о трёх известных природных местах. -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Главные горные достопримечательности</h2>
+
+        <div class="split">
+          <div class="split-media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Alpine_meadows_and_snow-covered_peaks_in_Khan_Tengri_Nature_Park%2C_Tien_Shan.jpg/1280px-Alpine_meadows_and_snow-covered_peaks_in_Khan_Tengri_Nature_Park%2C_Tien_Shan.jpg" alt="Заснеженные вершины Тянь-Шаня">
+          </div>
+          <div class="split-text">
+            <h2>Тянь-Шань («Небесные горы»)</h2>
+            <p>Огромная горная система протянулась на юго-востоке страны. В казахстанской части находятся хребты Заилийский и Кунгей Алатау, Джунгарский Алатау и пик Хан-Тенгри высотой 7010 метров.</p>
+            <p>Здесь расположены ледники, альпийские луга, знаменитый высокогорный каток Медеу и национальный парк «Иле-Алатау» рядом с Алматы.</p>
+            <ul class="facts">
+              <li>📍 Юго-восток Казахстана</li>
+              <li>🏔 Хан-Тенгри — 7010 м</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="split split--reverse">
+          <div class="split-media">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Горный пейзаж Алтая">
+          </div>
+          <div class="split-text">
+            <h2>Казахстанский Алтай</h2>
+            <p>Северо-восток страны славится хвойными лесами, быстрыми реками, горными озёрами и богатой флорой. Это один из самых зелёных и влажных регионов Казахстана.</p>
+            <p>Рядом проходит граница с Россией, Китаем и Монголией, а на стыке границ возвышается священная гора Белуха — самая высокая вершина Алтая.</p>
+            <ul class="facts">
+              <li>📍 Восточно-Казахстанская область</li>
+              <li>🌲 Хвойные леса и альпийские луга</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="split-media">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Красные скалы каньона на закате">
+          </div>
+          <div class="split-text">
+            <h2>Чарынский каньон</h2>
+            <p>Природный памятник в Алматинской области, образованный рекой Чарын. Длина каньона около 154 км, глубина местами достигает 300 м.</p>
+            <p>Самая известная часть — «Долина замков»: причудливые красные скалы, размытые ветром и водой за миллионы лет. Каньон часто сравнивают с Гранд-Каньоном в США.</p>
+            <ul class="facts">
+              <li>📍 Около 200 км от Алматы</li>
+              <li>🏜 Возраст — около 12 млн лет</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Карточки гор и каньонов рисует cards.js из массива items -->
+    <section class="section section--alt">
+      <div class="container">
+        <h2 class="section-title">Горы и каньоны Казахстана</h2>
+        <p class="lead">Горные вершины и каньоны Казахстана — выберите место для путешествия.</p>
+        <div class="controls">
+          <label class="visually-hidden" for="route-search">Поиск по местам</label>
+          <input type="search" id="route-search" class="search-input" placeholder="Найти место: Хан-Тенгри, Белуха, Ассы…" autocomplete="off">
+          <div class="controls-row">
+          <div class="filters" role="group" aria-label="Фильтр по категории">
+            <button type="button" class="filter-btn active" data-category="all" aria-pressed="true">Все</button>
+            <button type="button" class="filter-btn" data-category="mountain" aria-pressed="false">Горы</button>
+            <button type="button" class="filter-btn" data-category="canyon" aria-pressed="false">Каньоны</button>
+          </div>
+          <label class="visually-hidden" for="route-sort">Сортировка</label>
+          <select id="route-sort" class="sort-select">
+            <option value="default">Без сортировки</option>
+            <option value="name-asc">По названию: А → Я</option>
+            <option value="name-desc">По названию: Я → А</option>
+          </select>
+          </div>
+          <p class="results-count" id="routes-count" aria-live="polite"></p>
+        </div>
+
+        <div class="cards" id="routes-list"></div>
+        <div class="show-more"><button type="button" class="btn" id="routes-more">Показать ещё</button></div>
+        <div class="empty-message" id="routes-empty" hidden>
+          <p>Ничего не найдено. Попробуйте другое слово или сбросьте фильтры.</p>
+          <button type="button" class="btn" id="routes-reset">Сбросить фильтры</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Этот блок помогает понять, что взять с собой перед выходом в горы. -->
+    <section class="section section--blue">
+      <div class="container">
+        <h2 class="section-title">Как подготовиться к горному маршруту</h2>
+        <p class="lead">Не каждый маршрут требует специального снаряжения, но даже для короткой прогулки стоит подготовиться. Выбирайте путь по своему опыту и не ориентируйтесь только на красивые фотографии.</p>
+        <div class="cards cards--four">
+          <article class="card"><div class="card-body"><h3>1. Выберите маршрут</h3><p>Уточните расстояние, набор высоты и сколько времени обычно занимает дорога туда и обратно.</p></div></article>
+          <article class="card"><div class="card-body"><h3>2. Проверьте погоду</h3><p>Посмотрите прогноз именно для горной местности. Если ожидается гроза или сильный ветер, лучше перенести поход.</p></div></article>
+          <article class="card"><div class="card-body"><h3>3. Соберите рюкзак</h3><p>Возьмите воду, перекус, заряженный телефон, аптечку и дополнительный слой тёплой одежды.</p></div></article>
+          <article class="card"><div class="card-body"><h3>4. Берегите маршрут</h3><p>Не сходите с отмеченной тропы, не оставляйте мусор и уважайте правила природоохранных территорий.</p></div></article>
+        </div>
+        <div class="callout">
+          <h3>Главное правило</h3>
+          <p>Если маршрут кажется слишком сложным или погода резко меняется, безопаснее повернуть назад. В горах решение развернуться — это нормальная часть планирования похода.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Внизу оставили ссылки на страницы и информацию о нашей учебной работе. -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-col footer-about">
+        <a href="index.html" class="footer-logo">Nature<span>Kazakhstan</span></a>
+        <p>Экологический и туристический проект о природе Казахстана. Мы рассказываем о горах и каньонах, уникальных озёрах и реках страны.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="mountains.html">Горы и каньоны</a></li>
+          <li><a href="lakes.html">Озёра и водопады</a></li>
+          <li><a href="index.html#contact">Заявка</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul class="footer-info">
+          <li><span class="label">Авторы проекта</span>Әсіреп Ералы, Рабхат Алманияз, Кенжабай Равиль</li>
+          <li><span class="label">Учебное заведение</span>Нархоз университет</li>
+          <li><span class="label">Дисциплина</span>Основы WEB технологий</li>
+          <li><span class="label">Город</span>Алматы, Казахстан</li>
+          <li><span class="label">Email</span><a href="mailto:kznaturesupport@gmail.com">kznaturesupport@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 NatureKazakhstan. Все права защищены. Учебный проект студентов Нархоз университета.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

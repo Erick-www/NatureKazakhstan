@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Озёра и водопады Казахстана: горные водоёмы и живописные каскады.">
+  <title>Озёра и водопады — NatureKazakhstan</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/theme-init.js"></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/cards.js" defer></script>
+</head>
+<body data-page="lakes">
+
+  <!-- Шапка общая для всех страниц, чтобы меню везде выглядело одинаково. -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Nature<span>Kazakhstan</span></a>
+
+      <nav class="nav-wrap" id="nav-menu">
+        <ul class="main-nav">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="mountains.html">Горы и каньоны</a></li>
+          <li><a href="lakes.html" class="active">Озёра и водопады</a></li>
+          <li><a href="index.html#contact">Заявка</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#favorites" class="fav-link" title="Избранное" aria-label="Избранные места"><span aria-hidden="true">♥</span> <span id="fav-count">0</span></a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Переключить тёмную или светлую тему" aria-pressed="false">🌙</button>
+        <button type="button" class="burger" id="burger" aria-label="Открыть или закрыть меню" aria-expanded="false" aria-controls="nav-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основной контент разбит на секции, чтобы информацию было легче читать. -->
+  <main>
+    <!-- Первый экран: название сайта и короткое вступление. -->
+    <section class="hero hero--small" style="background-image: url('https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&amp;fit=crop&amp;w=1600&amp;q=80');">
+      <div class="hero-content">
+        <span class="hero-badge">Озёра и водопады</span>
+        <h1>Жемчужины воды и ветра</h1>
+        <p>Солёные и пресные, равнинные и высокогорные — озёра Казахстана удивляют разнообразием.</p>
+      </div>
+    </section>
+
+    <!-- Сравним три озера, которые часто выбирают для путешествий. -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Озёра и водопады Казахстана</h2>
+        <p class="lead">На этой странице собраны 12 озёр и 6 водопадов Казахстана. Используйте фильтры, чтобы выбрать интересующую категорию.</p>
+
+        <div class="controls">
+          <label class="visually-hidden" for="route-search">Поиск по местам</label>
+          <input type="search" id="route-search" class="search-input" placeholder="Найти озеро или водопад: Маркаколь, Каинды, Бурхан-Булак…" autocomplete="off">
+          <div class="controls-row">
+          <div class="filters" role="group" aria-label="Фильтр по категории">
+            <button type="button" class="filter-btn active" data-category="all" aria-pressed="true">Все</button>
+            <button type="button" class="filter-btn" data-category="lake" aria-pressed="false">Озёра</button>
+            <button type="button" class="filter-btn" data-category="waterfall" aria-pressed="false">Водопады</button>
+          </div>
+          <label class="visually-hidden" for="route-sort">Сортировка</label>
+          <select id="route-sort" class="sort-select">
+            <option value="default">Без сортировки</option>
+            <option value="name-asc">По названию: А → Я</option>
+            <option value="name-desc">По названию: Я → А</option>
+          </select>
+          </div>
+          <p class="results-count" id="routes-count" aria-live="polite"></p>
+        </div>
+
+        <div class="cards" id="routes-list"></div>
+        <div class="show-more"><button type="button" class="btn" id="routes-more">Показать ещё</button></div>
+        <div class="empty-message" id="routes-empty" hidden>
+          <p>Ничего не найдено. Попробуйте другое слово или сбросьте фильтры.</p>
+          <button type="button" class="btn" id="routes-reset">Сбросить фильтры</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Вода нужна и людям, и природе, поэтому отдельно говорим о реках и экологии. -->
+    <section class="section section--blue">
+      <div class="container">
+        <h2 class="section-title">Реки и экология водоёмов</h2>
+        <p class="lead">Реки питают степи, города и озёра, а вода в стране распределена неравномерно. Поэтому сохранение водных ресурсов — вопрос не только природы, но и экономики.</p>
+
+        <div class="river-list">
+          <div class="river">
+            <h3>Иртыш</h3>
+            <strong>~4 250 км</strong>
+            <p>Одна из крупнейших рек Азии. Берёт начало в Китае, течёт через Казахстан и впадает в Обь в России.</p>
+          </div>
+          <div class="river">
+            <h3>Сырдарья</h3>
+            <strong>~2 210 км</strong>
+            <p>Крупная река юга страны, впадающая в Северный Арал. Ключевая для орошения полей Кызылординской области.</p>
+          </div>
+          <div class="river">
+            <h3>Урал</h3>
+            <strong>~2 430 км</strong>
+            <p>Река на западе, часть её русла — условная граница между Европой и Азией. Впадает в Каспийское море.</p>
+          </div>
+          <div class="river">
+            <h3>Или</h3>
+            <strong>~1 000 км</strong>
+            <p>Основной источник воды для озера Балхаш. Берёт начало в Китае и течёт по пустынным равнинам.</p>
+          </div>
+        </div>
+
+        <h3 class="subtitle mt-large">Экологические проблемы водоёмов</h3>
+        <div class="info-grid info-grid--two">
+          <div class="info-item info-item--warn">
+            <h3><span class="info-icon">🌊</span>Судьба Арала</h3>
+            <p>С 1960-х годов Аральское море сильно обмелело из-за забора воды на орошение. Плотина «Кокарал» (2005 г.) помогла поднять уровень воды в Северном Арале.</p>
+          </div>
+          <div class="info-item info-item--blue">
+            <h3><span class="info-icon">📉</span>Колебания уровня Балхаша</h3>
+            <p>Уровень озера зависит от стока реки Или. Рост водозабора на реке может привести к обмелению западной части озера.</p>
+          </div>
+          <div class="info-item">
+            <h3><span class="info-icon">🏭</span>Загрязнение</h3>
+            <p>Промышленные и бытовые стоки, а также удобрения с полей ухудшают качество воды в малых реках и озёрах.</p>
+          </div>
+          <div class="info-item info-item--warn">
+            <h3><span class="info-icon">🌡</span>Изменение климата</h3>
+            <p>Таяние ледников Тянь-Шаня влияет на водность рек: рост стока со временем может смениться его сокращением.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Внизу оставили ссылки на страницы и информацию о нашей учебной работе. -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-col footer-about">
+        <a href="index.html" class="footer-logo">Nature<span>Kazakhstan</span></a>
+        <p>Экологический и туристический проект о природе Казахстана. Мы рассказываем о горах и каньонах, уникальных озёрах и реках страны.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="mountains.html">Горы и каньоны</a></li>
+          <li><a href="lakes.html">Озёра и водопады</a></li>
+          <li><a href="index.html#contact">Заявка</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul class="footer-info">
+          <li><span class="label">Авторы проекта</span>Әсіреп Ералы, Рабхат Алманияз, Кенжабай Равиль</li>
+          <li><span class="label">Учебное заведение</span>Нархоз университет</li>
+          <li><span class="label">Дисциплина</span>Основы WEB технологий</li>
+          <li><span class="label">Город</span>Алматы, Казахстан</li>
+          <li><span class="label">Email</span><a href="mailto:kznaturesupport@gmail.com">kznaturesupport@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 NatureKazakhstan. Все права защищены. Учебный проект студентов Нархоз университета.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

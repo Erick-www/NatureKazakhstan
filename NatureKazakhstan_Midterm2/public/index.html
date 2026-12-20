@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NatureKazakhstan — обзор природы Казахстана: горы, каньоны, озёра и реки.">
+  <title>NatureKazakhstan — Природа Казахстана</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/theme-init.js"></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/cards.js" defer></script>
+  <script src="js/form.js" defer></script>
+</head>
+<body data-page="home">
+
+  <!-- Шапка общая для всех страниц, чтобы меню везде выглядело одинаково. -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Nature<span>Kazakhstan</span></a>
+
+      <nav class="nav-wrap" id="nav-menu">
+        <ul class="main-nav">
+          <li><a href="index.html" class="active">Главная</a></li>
+          <li><a href="mountains.html">Горы и каньоны</a></li>
+          <li><a href="lakes.html">Озёра и водопады</a></li>
+          <li><a href="index.html#contact">Заявка</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#favorites" class="fav-link" title="Избранное" aria-label="Избранные места"><span aria-hidden="true">♥</span> <span id="fav-count">0</span></a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Переключить тёмную или светлую тему" aria-pressed="false">🌙</button>
+        <button type="button" class="burger" id="burger" aria-label="Открыть или закрыть меню" aria-expanded="false" aria-controls="nav-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основной контент разбит на секции, чтобы информацию было легче читать. -->
+  <main>
+    <!-- Первый экран: название сайта и короткое вступление. -->
+    <section class="hero" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=1600&amp;q=80');">
+      <div class="hero-content">
+        <span class="hero-badge">Сердце Евразии</span>
+        <h1>Природа Казахстана</h1>
+        <p>Бескрайние степи, заснеженные хребты, бирюзовые озёра и древние каньоны — страна, где каждый пейзаж не похож на предыдущий.</p>
+        <a href="mountains.html" class="btn">Начать путешествие</a>
+      </div>
+    </section>
+
+    <!-- Здесь собрали основные направления и идеи для путешествий. -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Обзор природы страны</h2>
+        <p class="lead">Казахстан — девятая по площади страна мира. Здесь расположены степи, полупустыни, пустыни, предгорья и высокогорья. Такое разнообразие делает республику настоящей сокровищницей для путешественников и учёных.</p>
+
+        <div class="cards cards--two">
+          <article class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Горы и каньоны">
+              <span class="tag">Горы</span>
+            </div>
+            <div class="card-body">
+              <h3>Горы и каньоны</h3>
+              <p>Тянь-Шань, Алтай и красные скалы Чарынского каньона — от ледников до «долины замков».</p>
+              <ul class="facts">
+                <li>⛰ Хан-Тенгри — 7010 м</li>
+              </ul>
+              <a href="mountains.html" class="btn">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Уникальные озёра">
+              <span class="tag">Озёра</span>
+            </div>
+            <div class="card-body">
+              <h3>Уникальные озёра</h3>
+              <p>Балхаш с пресной и солёной водой, ветреный Алаколь и жемчужины Кольсайских озёр.</p>
+              <ul class="facts">
+                <li>💧 Более 48 000 озёр в стране</li>
+              </ul>
+              <a href="lakes.html" class="btn">Подробнее</a>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="subtitle mt-large" id="routes">Места Казахстана</h3>
+        <p class="lead lead--tight">Выберите категорию, найдите нужное место или отсортируйте список. Поиск помогает находить места из общего каталога сайта.</p>
+
+        <div class="controls">
+          <label class="visually-hidden" for="route-search">Поиск по местам</label>
+          <input type="search" id="route-search" class="search-input" placeholder="Найти место: Чарын, Маркаколь, Белуха…" autocomplete="off">
+          <div class="controls-row">
+          <div class="filters" role="group" aria-label="Фильтр по категории">
+            <button type="button" class="filter-btn active" data-category="all" aria-pressed="true">Все</button>
+            <button type="button" class="filter-btn" data-category="mountain" aria-pressed="false">Горы</button>
+            <button type="button" class="filter-btn" data-category="lake" aria-pressed="false">Озёра</button>
+            <button type="button" class="filter-btn" data-category="canyon" aria-pressed="false">Каньоны</button>
+            <button type="button" class="filter-btn" data-category="park" aria-pressed="false">Национальные парки</button>
+          </div>
+          <label class="visually-hidden" for="route-sort">Сортировка</label>
+          <select id="route-sort" class="sort-select">
+            <option value="default">Без сортировки</option>
+            <option value="name-asc">По названию: А → Я</option>
+            <option value="name-desc">По названию: Я → А</option>
+          </select>
+          </div>
+          <p class="results-count" id="routes-count" aria-live="polite"></p>
+        </div>
+
+        <div class="cards" id="routes-list"></div>
+        <div class="show-more"><button type="button" class="btn" id="routes-more">Показать ещё</button></div>
+        <div class="empty-message" id="routes-empty" hidden>
+          <p>Ничего не найдено. Попробуйте другое слово или сбросьте фильтры.</p>
+          <button type="button" class="btn" id="routes-reset">Сбросить фильтры</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Избранные места: карточки рисует cards.js из localStorage -->
+    <section class="section section--alt" id="favorites">
+      <div class="container">
+        <h2 class="section-title">Избранное</h2>
+        <p class="lead">Нажмите на сердечко в карточке, и место появится здесь. Список сохраняется в браузере.</p>
+        <div class="cards" id="favorites-list"></div>
+        <div class="empty-message" id="favorites-empty" hidden>
+          <p>Пока ничего не выбрано. Нажмите ♡ на любой карточке выше.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Национальные парки Казахстана</h2>
+        <p class="lead">Охраняемые территории сохраняют горы, леса, степи и озёра. Вот несколько самых известных.</p>
+        <div class="info-grid">
+          <article class="info-item reveal-on-scroll"><h3><span class="info-icon">🏔</span>Иле-Алатау</h3><p>Парк рядом с Алматы охраняет горы Заилийского Алатау, ледники и альпийские луга.</p></article>
+          <article class="info-item reveal-on-scroll"><h3><span class="info-icon">🦌</span>Алтын-Эмель</h3><p>Степи, цветные горы Актау и Катутау, Поющий бархан и стада куланов.</p></article>
+          <article class="info-item reveal-on-scroll"><h3><span class="info-icon">🏜</span>Чарын</h3><p>Парк охраняет красные скалы Чарынского каньона и Долину замков.</p></article>
+          <article class="info-item reveal-on-scroll"><h3><span class="info-icon">🌲</span>Бурабай</h3><p>Сосновые леса, озёра и гранитные скалы на севере страны.</p></article>
+          <article class="info-item reveal-on-scroll"><h3><span class="info-icon">⛰</span>Катон-Карагай</h3><p>Кедровые леса и альпийские луга Алтая у подножия Белухи.</p></article>
+          <article class="info-item reveal-on-scroll"><h3><span class="info-icon">💧</span>Кольсай Кольдери</h3><p>Парк с Кольсайскими озёрами и озером Каинды в ущелье Кунгей Алатау.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--blue">
+      <div class="container">
+        <h2 class="section-title">Природные рекорды Казахстана</h2>
+        <div class="river-list">
+          <div class="river"><h3>Площадь</h3><strong>9-е место</strong><p>Казахстан — девятая по площади страна мира и крупнейшая страна без выхода к океану.</p></div>
+          <div class="river"><h3>Хан-Тенгри</h3><strong>7010 м</strong><p>Высочайшая вершина Казахстана на границе с Кыргызстаном.</p></div>
+          <div class="river"><h3>Балхаш</h3><strong>~600 км</strong><p>Длина одного из крупнейших озёр мира, наполовину пресного, наполовину солёного.</p></div>
+          <div class="river"><h3>Заповедники</h3><strong>1926 год</strong><p>Основан заповедник Аксу-Жабаглы — старейший в Центральной Азии.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Интересные факты о природе</h2>
+        <div class="info-grid">
+          <article class="info-item info-item--blue reveal-on-scroll"><h3><span class="info-icon">🍎</span>Родина яблок</h3><p>Дикие яблони растут в горах Заилийского Алатау, а Алма-Ата по-казахски означает «яблоневый». Учёные считают, что отсюда пошли многие сорта яблок.</p></article>
+          <article class="info-item info-item--blue reveal-on-scroll"><h3><span class="info-icon">🌲</span>Лес под водой</h3><p>Озеро Каинды образовалось в 1911 году после землетрясения, и стволы елей до сих пор стоят в воде.</p></article>
+          <article class="info-item info-item--blue reveal-on-scroll"><h3><span class="info-icon">🌷</span>Дикие тюльпаны</h3><p>Весной степи Казахстана покрываются тюльпанами: Центральная Азия считается родиной многих их видов.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Небольшой блок о том, почему природу стоит беречь каждый день. -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Почему природа Казахстана особенная</h2>
+        <p class="lead">У каждого региона свой характер: где-то тянутся степи, где-то шумят горные реки, а где-то встречаются редкие животные и растения. Сохранить это разнообразие можно только общими усилиями.</p>
+        <div class="info-grid">
+          <article class="info-item">
+            <h3><span class="info-icon">🌿</span>Разнообразие природы</h3>
+            <p>На территории страны есть степи, пустыни, леса, горы и водоёмы. Поэтому поездка в другой регион может открыть совершенно новый пейзаж.</p>
+          </article>
+          <article class="info-item info-item--blue">
+            <h3><span class="info-icon">🐾</span>Редкие виды</h3>
+            <p>В Казахстане обитают животные, которым нужны большие и спокойные природные территории. Бережное отношение к среде помогает им выживать.</p>
+          </article>
+          <article class="info-item info-item--warn">
+            <h3><span class="info-icon">♻️</span>Ответственный туризм</h3>
+            <p>Даже небольшие действия имеют значение: не оставлять мусор, не срывать растения и соблюдать правила национальных парков.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Форма заявки: проверяется в js/form.js -->
+    <section class="section section--alt" id="contact">
+      <div class="container">
+        <h2 class="section-title">Запланируйте поездку</h2>
+        <p class="lead">Оставьте заявку, и мы поможем выбрать маршрут и подготовиться к поездке.</p>
+
+        <form class="form" id="trip-form" novalidate>
+          <div class="form-group">
+            <label for="name">Ваше имя</label>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Например, Алия">
+            <span class="error" id="name-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="name@mail.kz">
+            <span class="error" id="email-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Телефон (необязательно)</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+7 777 123 45 67">
+            <span class="error" id="phone-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="destination">Направление</label>
+            <select id="destination" name="destination">
+              <option value="">Выберите направление</option>
+            </select>
+            <span class="error" id="destination-error" role="alert"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="trip-date">Дата поездки</label>
+              <input type="date" id="trip-date" name="date">
+              <span class="error" id="trip-date-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="guests">Количество человек (1–10)</label>
+              <input type="number" id="guests" name="guests" placeholder="2">
+              <span class="error" id="guests-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="comment">Пожелания</label>
+            <textarea id="comment" name="comment" rows="4" placeholder="Какой маршрут вас интересует?"></textarea>
+          </div>
+
+          <button type="submit" class="btn">Отправить заявку</button>
+          <p class="form-success" id="form-success" role="status" hidden>Спасибо! Заявка отправлена, мы свяжемся с вами в ближайшее время.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Внизу оставили ссылки на страницы и информацию о нашей учебной работе. -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-col footer-about">
+        <a href="index.html" class="footer-logo">Nature<span>Kazakhstan</span></a>
+        <p>Экологический и туристический проект о природе Казахстана. Мы рассказываем о горах и каньонах, уникальных озёрах и реках страны.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="mountains.html">Горы и каньоны</a></li>
+          <li><a href="lakes.html">Озёра и водопады</a></li>
+          <li><a href="index.html#contact">Заявка</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul class="footer-info">
+          <li><span class="label">Авторы проекта</span>Әсіреп Ералы, Рабхат Алманияз, Кенжабай Равиль</li>
+          <li><span class="label">Учебное заведение</span>Нархоз университет</li>
+          <li><span class="label">Дисциплина</span>Основы WEB технологий</li>
+          <li><span class="label">Город</span>Алматы, Казахстан</li>
+          <li><span class="label">Email</span><a href="mailto:kznaturesupport@gmail.com">kznaturesupport@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 NatureKazakhstan. Все права защищены. Учебный проект студентов Нархоз университета.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
