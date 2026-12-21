@@ -19,7 +19,6 @@
 | Рабхат Алманияз | R3 · Карточки из данных с поиском и фильтром | Модальное окно с подробностями |
 | Кенжабай Равиль | R4 · Валидация формы | R2 · Тёмная/светлая тема (localStorage) |
 
-Это шесть основных функций, которые защищает каждый участник. Остальное в таблице ниже — дополнения к ним.
 
 | Feature | Страница | Файл |
 |---|---|---|
@@ -38,6 +37,16 @@
 ## Requirements
 - Node.js 18
 - PostgreSQL 16
+
+## Run on a new computer
+1. Install Node.js and PostgreSQL.
+2. Create database `naturekazakhstan` in PostgreSQL.
+3. Copy `.env.example` to `.env` and enter your local PostgreSQL username and password.
+4. Install packages: `npm install`.
+5. Create tables: `psql -U postgres -d naturekazakhstan -f database/schema.sql`.
+6. Add initial places: `psql -U postgres -d naturekazakhstan -f database/seed.sql`.
+7. Start server: `npm start`.
+8. Open `http://localhost:3000`; admin page: `http://localhost:3000/admin.html`.
 
 ## API
 | Method | Route | Description |
